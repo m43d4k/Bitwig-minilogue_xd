@@ -26,7 +26,7 @@ private:
     void commitNumber(NumberField& field, minilogue::Action action);
 
     MinilogueProcessor& processor;
-    juce::Label delayLabel;
+    juce::Label title, delayLabel;
     std::array<juce::TextButton, minilogue::bankCount> bankButtons;
     NumberField program, global;
     juce::TextButton decrease { "-" }, increase { "+" }, send { "SEND" };

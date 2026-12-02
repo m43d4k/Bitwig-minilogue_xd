@@ -26,6 +26,7 @@ MinilogueEditor::MinilogueEditor(MinilogueProcessor& owner) : AudioProcessorEdit
         addAndMakeVisible(label);
     };
 
+    setupLabel(title, "minilogue xd", 17.0f, juce::Justification::centred);
     setupLabel(delayLabel, "Delay", 11.0f, juce::Justification::centredLeft);
 
     const auto setupButton = [this](juce::TextButton& button)
@@ -100,7 +101,7 @@ MinilogueEditor::MinilogueEditor(MinilogueProcessor& owner) : AudioProcessorEdit
     delay.onChange = [this] { edit(Action::delay, delay.getSelectedId() - 1); };
     addAndMakeVisible(delay);
 
-    setSize(216, 248);
+    setSize(216, 274);
     refresh();
     startTimerHz(20);
 }
@@ -115,6 +116,8 @@ void MinilogueEditor::resized()
     constexpr int bankGap = 4;
     constexpr int labelHeight = 15;
     auto area = getLocalBounds().reduced(12, 10);
+    title.setBounds(area.removeFromTop(22));
+    area.removeFromTop(4);
     global.label.setBounds(area.removeFromTop(16));
     global.editor.setBounds(area.removeFromTop(41));
     area.removeFromTop(10);
